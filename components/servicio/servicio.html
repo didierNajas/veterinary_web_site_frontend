@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../common/catalog.css">
+  <link rel="stylesheet" href="../common/admin-navigation.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -19,7 +20,6 @@
         <p id="welcomeText">Administra el catálogo, sus precios y duración.</p>
       </div>
       <div class="topbar-actions">
-        <a href="../dashboard/dashboard.html" class="btn btn-secondary">Volver al dashboard</a>
         <button id="logoutBtn" type="button" class="btn btn-danger">Cerrar sesión</button>
       </div>
     </header>
@@ -91,6 +91,11 @@
     </form>
   </dialog>
 
+  <script type="module" src="../common/admin-navigation.js"></script>
+  <script type="module">
+    import { initPreferences } from "../common/preferences.js";
+    initPreferences({ es: {}, en: {} });
+  </script>
   <script type="module" src="servicio.js"></script>
 </body>
 </html>

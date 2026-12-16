@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,32 +9,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="../common/admin-navigation.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="/index.html#overview" aria-label="VetCare, panel principal">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-copy"><strong>VetCare</strong><small>GESTIÓN VETERINARIA</small></span>
+      </a>
       <div class="nav-caption">MENÚ PRINCIPAL</div>
-      <nav class="side-nav">
-        <a class="nav-link" href="#profileSection"><span class="nav-icon" aria-hidden="true">01</span>Mi perfil</a>
-        <a class="nav-link" href="#quickAccess"><span class="nav-icon" aria-hidden="true">02</span>Accesos rápidos</a>
-        <a class="nav-link" href="#citasSection"><span class="nav-icon" aria-hidden="true">03</span>Citas</a>
-        <a id="historiasNavLink" class="nav-link" href="/components/historia-clinica/historia-clinica.html" hidden><span class="nav-icon" aria-hidden="true">04</span>Historias clínicas</a>
-        <a id="servicesNavLink" class="nav-link" href="/components/servicio/servicio.html" hidden><span class="nav-icon" aria-hidden="true">05</span>Servicios</a>
-        <a id="productsNavLink" class="nav-link" href="/components/producto/producto.html" hidden><span class="nav-icon" aria-hidden="true">06</span>Productos</a>
-        <a id="inventoryNavLink" class="nav-link" href="/components/inventario/inventario.html" hidden><span class="nav-icon" aria-hidden="true">07</span>Términos inventario</a>
-        <a id="schedulesNavLink" class="nav-link" href="/components/horario-veterinario/horario-veterinario.html" hidden><span class="nav-icon" aria-hidden="true">08</span>Horarios</a>
-        <a id="ownersNavLink" class="nav-link" href="#propietariosSection" hidden><span class="nav-icon" aria-hidden="true">9</span>Propietarios</a>
-        <a id="adminNavLink" class="nav-link" href="#adminSection" hidden><span class="nav-icon" aria-hidden="true">10</span>Usuarios</a>
-        <a id="companiesNavLink" class="nav-link" href="/components/companias/companias.html" hidden><span class="nav-icon" aria-hidden="true">11</span>Compañías</a>
-        <a id="invoicesNavLink" class="nav-link" href="/components/facturas/facturas.html" hidden><span class="nav-icon" aria-hidden="true">12</span>Facturas</a>
-        <a id="paymentsNavLink" class="nav-link" href="/components/pagos/pagos.html" hidden><span class="nav-icon" aria-hidden="true">13</span>Pagos</a>
-        <a id="movementsNavLink" class="nav-link" href="/components/movimientos-inventario/movimientos-inventario.html" hidden><span class="nav-icon" aria-hidden="true">14</span>Movimientos</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="/components/dashboard/dashboard.html#overview" class="nav-link">Panel de control</a>
+        <a href="/components/pet/pet.html" class="nav-link">Gestionar administración</a>
       </nav>
-
       <div class="sidebar-footer">
         <span class="status-dot" aria-hidden="true"></span>
         <span><strong>VetCare</strong><small>Panel seguro</small></span>
+      </div>
+      <div class="preference-controls" role="group" data-i18n-aria-label="preferences">
+          <button type="button" class="btn btn-muted" data-theme-toggle>Modo oscuro</button>
       </div>
     </aside>
 
@@ -45,10 +40,6 @@
           <h1 id="overview">Panel de control</h1>
           <p id="welcomeText" class="welcome-text">Cargando sesión...</p>
         </div>
-        <a class="brand" href="/index.html" aria-label="VetCare, panel principal">
-        <span class="brand-mark" aria-hidden="true">V</span>
-        <span class="brand-copy"><strong>VetCare</strong><small>GESTIÓN VETERINARIA</small></span>
-        </a>
         <div class="topbar-actions">
           <span class="topbar-status"><span class="status-dot" aria-hidden="true"></span>Sesión activa</span>
           <button id="logoutBtn" type="button" class="btn btn-outline-danger">Cerrar sesión</button>
@@ -382,6 +373,10 @@
       </div>
     </form>
   </dialog>
+  <script type="module">
+    import { initPreferences } from "../common/preferences.js";
+    initPreferences({ es: {}, en: {} });
+  </script>
   <script src="/components/dashboard/dashboard.js"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@ const adminNavLink = document.getElementById("adminNavLink");
 const ownersNavLink = document.getElementById("ownersNavLink");
 const ownersShortcut = document.getElementById("ownersShortcut");
 const historiasNavLink = document.getElementById("historiasNavLink");
-const historiasShortcut = document.getElementById("historiasShortcut");
+const historiasShortcut = document.getElementById("historiasShortcut")
 const accountStatusMetric = document.getElementById("accountStatusMetric");
 const roleMetric = document.getElementById("roleMetric");
 const userIdMetric = document.getElementById("userIdMetric");
@@ -379,6 +379,10 @@ function hideMessage(element) {
   element.className = "message";
 }
 
+function setHiddenIfPresent(element, hidden) {
+  if (element) element.hidden = hidden;
+}
+
 async function readErrorMessage(response) {
   try {
     const data = await response.json();
@@ -442,18 +446,18 @@ async function loadProfile() {
     roleMetric.textContent = roleLabel;
     userIdMetric.textContent = `#${currentUser.id}`;
     adminSection.hidden = !isAdmin(currentUser);
-    adminNavLink.hidden = !isAdmin(currentUser);
+    setHiddenIfPresent(adminNavLink, !isAdmin(currentUser));
     usersMetricCard.hidden = !isAdmin(currentUser);
-    historiasNavLink.hidden = !canManageRecords;
-    ownersNavLink.hidden = !canManageRecords;
-    servicesNavLink.hidden = !canManageRecords;
-    productsNavLink.hidden = !canManageRecords;
-    inventoryNavLink.hidden = !canManageRecords;
-    schedulesNavLink.hidden = !canManageRecords;
-    companiesNavLink.hidden = !canManageRecords;
-    invoicesNavLink.hidden = !canManageRecords;
-    paymentsNavLink.hidden = !canManageRecords;
-    movementsNavLink.hidden = !canManageRecords;
+    setHiddenIfPresent(historiasNavLink, !canManageRecords);
+    setHiddenIfPresent(ownersNavLink, !canManageRecords);
+    setHiddenIfPresent(servicesNavLink, !canManageRecords);
+    setHiddenIfPresent(productsNavLink, !canManageRecords);
+    setHiddenIfPresent(inventoryNavLink, !canManageRecords);
+    setHiddenIfPresent(schedulesNavLink, !canManageRecords);
+    setHiddenIfPresent(companiesNavLink, !canManageRecords);
+    setHiddenIfPresent(invoicesNavLink, !canManageRecords);
+    setHiddenIfPresent(paymentsNavLink, !canManageRecords);
+    setHiddenIfPresent(movementsNavLink, !canManageRecords);
     historiasShortcut.hidden = !canManageRecords;
     ownersShortcut.hidden = !canManageRecords;
     servicesShortcut.hidden = !canManageRecords;
@@ -760,15 +764,76 @@ citasTableBody.addEventListener("click", (event) => {
 document.getElementById("editUserForm").addEventListener("submit", saveEditedUser);
 document.getElementById("cancelEditBtn").addEventListener("click", () => editUserDialog.close());
 
-document.querySelector(".side-nav").addEventListener("click", (event) => {
-  const link = event.target.closest("a.nav-link");
-  if (!link) return;
+const dashboardNav = document.querySelector(".side-nav, .sidebar nav");
+const sectionNavLinks = dashboardNav
+  ? [...dashboardNav.querySelectorAll('a.nav-link[href^="#"]')]
+  : [];
 
-  document.querySelectorAll(".nav-link").forEach((item) => item.classList.remove("is-active"));
-  link.classList.add("is-active");
-});
+if (!dashboardNav) {
+  console.warn("Dashboard navigation is missing; active section tracking is disabled.");
+}
+
+function setActiveNavLink(activeLink) {
+  if (!dashboardNav || !activeLink) return;
+
+  dashboardNav.querySelectorAll("a.nav-link").forEach((link) => {
+    const isActive = link === activeLink;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", link.hash ? "location" : "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
+function updateActiveNavFromHash() {
+  const currentHash = window.location.hash || "#overview";
+  const activeLink = sectionNavLinks.find((link) => link.hash === currentHash && !link.hidden);
+  if (activeLink) setActiveNavLink(activeLink);
+}
+
+function observeDashboardSections() {
+  if (!dashboardNav || !("IntersectionObserver" in window)) return;
+
+  const sections = sectionNavLinks
+    .filter((link) => !link.hidden)
+    .map((link) => document.querySelector(link.hash))
+    .filter((section) => section && !section.hidden);
+
+  const observer = new IntersectionObserver((entries) => {
+    const activationLine = window.innerHeight * 0.25;
+    const visibleSection = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((first, second) =>
+        Math.abs(first.boundingClientRect.top - activationLine) -
+        Math.abs(second.boundingClientRect.top - activationLine)
+      )[0]?.target;
+    if (!visibleSection) return;
+
+    const activeLink = sectionNavLinks.find((link) => link.hash === `#${visibleSection.id}` && !link.hidden);
+    if (activeLink) setActiveNavLink(activeLink);
+  }, {
+    rootMargin: "-20% 0px -70% 0px",
+    threshold: 0,
+  });
+
+  sections.forEach((section) => observer.observe(section));
+}
+
+if (dashboardNav) {
+  dashboardNav.addEventListener("click", (event) => {
+    const link = event.target.closest("a.nav-link");
+    if (!link) return;
+
+    setActiveNavLink(link);
+  });
+}
+window.addEventListener("hashchange", updateActiveNavFromHash);
 
 loadProfile().then(() => {
+  updateActiveNavFromHash();
+  observeDashboardSections();
   if (currentUser && ["ADMIN", "VETERINARIAN"].includes(String(currentUser.role).toUpperCase())) {
     loadPropietariosConMascotas();
   }

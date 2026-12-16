@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="pet.css">
   <link rel="stylesheet" href="../common/catalog.css">
+  <link rel="stylesheet" href="../common/admin-navigation.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -19,7 +20,6 @@
         <p id="welcomeText">Cargado mascotas</p>
       </div>
       <button id="addMascotaBtn" type="button" class="btn btn-primary">Agregar Mascota</button>
-      <a href="../dashboard/dashboard.html" class="btn btn-secondary">Volver al dashboard</a>
       <button id="logoutBtn" type="button" class="btn btn-danger">Cerrar sesión</button>
     </header>
 
@@ -147,6 +147,11 @@
     </dialog>
   </main>
 
+  <script type="module" src="../common/admin-navigation.js"></script>
+  <script type="module">
+    import { initPreferences } from "../common/preferences.js";
+    initPreferences({ es: {}, en: {} });
+  </script>
   <script src="pet.js" type="module"></script>
 </body>
 </html>

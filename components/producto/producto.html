@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../common/catalog.css">
   <link rel="stylesheet" href="../common/operations.css">
+  <link rel="stylesheet" href="../common/admin-navigation.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -21,24 +22,9 @@
         <p id="welcomeText" data-i18n="intro">Administra el catálogo y los valores unitarios.</p>
       </div>
       <div class="topbar-actions">
-        <div class="preference-controls" role="group" data-i18n-aria-label="preferences">
-          <button type="button" class="btn btn-muted" data-language-toggle>English</button>
-          <button type="button" class="btn btn-muted" data-theme-toggle>Modo oscuro</button>
-        </div>
-        <a href="../dashboard/dashboard.html" class="btn btn-secondary" data-i18n="backToDashboard">Volver al panel</a>
         <button id="logoutBtn" type="button" class="btn btn-danger" data-i18n="logout">Cerrar sesión</button>
       </div>
     </header>
-
-    <nav class="module-nav" data-i18n-aria-label="managementNav" aria-label="Gestión">
-      <a href="../companias/companias.html" data-i18n="navCompanies">Compañías</a>
-      <a href="../facturas/facturas.html" data-i18n="navInvoices">Facturas</a>
-      <a href="../pagos/pagos.html" data-i18n="navPayments">Pagos</a>
-      <a href="../movimientos-inventario/movimientos-inventario.html" data-i18n="navMovements">Movimientos</a>
-      <a href="../producto/producto.html" aria-current="page" data-i18n="navProducts">Productos</a>
-      <a href="../inventario/inventario.html" data-i18n="navTerms">Términos</a>
-      <a href="../horario-veterinario/horario-veterinario.html" data-i18n="navSchedules">Horarios</a>
-    </nav>
 
     <section class="card">
       <div class="card-heading">
@@ -110,6 +96,7 @@
     </form>
   </dialog>
 
+  <script type="module" src="../common/admin-navigation.js"></script>
   <script type="module" src="producto.js"></script>
 </body>
 </html>

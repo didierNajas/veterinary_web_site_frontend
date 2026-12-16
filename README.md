@@ -29,7 +29,7 @@ veterinary_web_site_frontend2/
 - **Inventory terms and veterinarian schedules**: Authenticated CRUD screens for inventory terms and veterinary availability.
 - **Billing and inventory operations**: Company, invoice, payment, and inventory-movement CRUD screens, organized into API services and page controllers.
 - **Accessible management states**: Loading, empty, retry/error, and success states; labeled forms, keyboard focus, and responsive tables and dialogs.
-- **Appearance and language preferences**: Light/dark theme and Spanish/English controls on management screens; preferences persist in local storage.
+- **Appearance and language preferences**: Light/dark theme and Spanish/English controls on the home page and shared authenticated navigation; preferences persist in local storage and apply across management pages.
 
 ## Authentication Flow
 
@@ -83,7 +83,7 @@ const API_BASE_URL = "http://localhost:8080/api";
 
 The dashboard links to service, product, inventory, schedule, company, invoice, payment, and movement management for administrators and veterinarians. Products use the category list from the API, and appointments select active services from `/servicios`.
 
-The management pages follow a small layered structure: `components/common/api.js` handles authenticated HTTP and shared CRUD operations; each feature's `*-service.js` adapts its API; and the page module manages rendering, validation, and interaction. Shared preferences and catalog styles live in `components/common/`. The public home page and authenticated screens share the VetCare visual identity: Poppins typography, blue-to-cyan accents, pale backgrounds, and white cards.
+The management pages follow a small layered structure: `components/common/api.js` handles authenticated HTTP and shared CRUD operations; each feature's `*-service.js` adapts its API; and the page module manages rendering, validation, and interaction. The authenticated pages share a role-aware navigation component in `components/common/admin-navigation.js` with its responsive styles in `admin-navigation.css`; the dashboard keeps its section-specific links and exposes the same modules. Navigation visibility is only a UI convenience; the backend must enforce access permissions. Shared preferences and catalog styles also live in `components/common/`. The public home page and authenticated screens share the VetCare visual identity: Poppins typography, blue-to-cyan accents, pale backgrounds, and white cards.
 
 > **Note**: The backend must be running and accessible at the specified `API_BASE_URL` for the frontend to function correctly. The frontend does not include backend logic; it assumes a compatible API is available.
 

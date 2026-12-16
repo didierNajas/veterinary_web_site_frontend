@@ -2,6 +2,7 @@ const LANGUAGE_KEY = "vetcare-language";
 const THEME_KEY = "vetcare-theme";
 const commonMessages = {
   es: {
+    preferences: "Preferencias",
     enableDarkMode: "Modo oscuro",
     enableLightMode: "Modo claro",
     backToDashboard: "Volver al panel",
@@ -26,6 +27,7 @@ const commonMessages = {
     deleted: "Registro eliminado correctamente.",
   },
   en: {
+    preferences: "Preferences",
     enableDarkMode: "Dark mode",
     enableLightMode: "Light mode",
     backToDashboard: "Back to dashboard",
@@ -98,17 +100,17 @@ export function initPreferences(translations) {
     }));
   }
 
-  document.querySelectorAll("[data-language-toggle]").forEach((button) => {
-    button.addEventListener("click", () => {
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest?.("[data-language-toggle], [data-theme-toggle]");
+    if (!button) return;
+
+    if (button.matches("[data-language-toggle]")) {
       language = language === "es" ? "en" : "es";
       applyPreferences();
-    });
-  });
-  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
-    button.addEventListener("click", () => {
+    } else {
       theme = theme === "light" ? "dark" : "light";
       applyPreferences();
-    });
+    }
   });
 
   applyPreferences();
